@@ -1,0 +1,29 @@
+[
+  {
+    "filename": "run-2026-11-29T11-42-09-242Z.json",
+    "generatedAt": "2026-11-29T11:42:08.770Z",
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 31681
+  },
+  {
+    "filename": "run-2026-11-29T11-26-42-327Z.json",
+    "generatedAt": "2026-11-29T11:26:41.828Z",
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "durationMs": 7213
+  },
+  {
+    "filename": "run-2026-11-29T11-21-56-631Z.json",
+    "generatedAt": "2026-11-29T11:20:46.658Z",
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "durationMs": 7213
+  }
+]

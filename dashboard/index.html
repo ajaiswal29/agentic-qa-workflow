@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic QA Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6fa; color: #172033;
+}
+header {
+  background: #111827; color: white; padding: 25px 35px;
+}
+header h1 { margin: 0 0 8px; font-size: 26px; }
+header p { margin: 0; color: #cbd5e1; }
+main { padding: 28px; max-width: 1400px; margin: auto; }
+.toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 20px;
+}
+button {
+  background: #2563eb; color: white; border: none;
+  padding: 11px 16px; border-radius: 8px; cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 16px; margin-bottom: 24px;
+}
+.card {
+  background: white; padding: 20px; border-radius: 12px;
+  box-shadow: 0 2px 8px #0000000a;
+}
+.metric { font-size: 32px; font-weight: 700; margin-top: 12px; }
+.muted { color: #64748b; font-size: 13px; }
+.panel {
+  background: white; border-radius: 12px; padding: 22px;
+  margin-bottom: 22px; box-shadow: 0 2px 8px #0000000a;
+}
+.panel h2 { margin-top: 0; font-size: 18px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e5e7eb; }
+th { color: #64748b; font-size: 13px; }
+.tag {
+  display: inline-block; padding: 5px 9px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; background: #e2e8f0;
+}
+.warning { background: #fef3c7; color: #92400e; }
+.danger { background: #fee2e2; color: #991b1b; }
+.success { background: #dcfce7; color: #166534; }
+pre {
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  background: #f8fafc; padding: 12px; border-radius: 8px;
+}
+footer { text-align: center; color: #64748b; padding: 20px; }
+@media(max-width:600px) {
+  main { padding: 15px; }
+  header { padding: 20px; }
+}
+#run-comparison {
+  max-width: 900px;
+  margin: 30px auto !important;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+#run-comparison h2 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+#run-comparison table {
+  width: 100% !important;
+  border-collapse: collapse;
+}
+
+#run-comparison th,
+#run-comparison td {
+  padding: 12px !important;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+#run-comparison th {
+  background: #f8fafc;
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Agentic QA Workflow Dashboard</h1>
+  <p>Automated execution, failure intelligence and release decision support</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div>
+      <strong>Execution Overview</strong>
+      <div class="muted" id="runDate">Waiting for report...</div>
+    </div>
+    <button onclick="loadReport()">Refresh Dashboard</button>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="muted">Total Tests</div><div class="metric" id="total">--</div></div>
+    <div class="card"><div class="muted">Passed</div><div class="metric" id="passed">--</div></div>
+    <div class="card"><div class="muted">Failed</div><div class="metric" id="failed">--</div></div>
+    <div class="card"><div class="muted">Skipped</div><div class="metric" id="skipped">--</div></div>
+    <div class="card"><div class="muted">Pass Rate</div><div class="metric" id="passRate">--</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Run & Triage Information</h2>
+    <table>
+      <tbody>
+        <tr><th>Configured Provider</th><td id="provider">--</td></tr>
+        <tr><th>Configured Model</th><td id="model">--</td></tr>
+        <tr><th>Actual Analysis Source</th><td id="actualSource">--</td></tr>
+        <tr><th>Failures Analyzed</th><td id="failureCount">--</td></tr>
+        <tr><th>Duration</th><td id="duration">--</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Failure Analysis</h2>
+    <div id="failureTable">No report loaded.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Release Readiness Advisory</h2>
+    <div id="releaseStatus">Waiting for report...</div>
+    <p class="muted">
+      This is an advisory decision based on automated results.
+      QA Lead review remains mandatory.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2>Execution Evidence & Recommended Actions</h2>
+    <div id="evidence">No evidence loaded.</div>
+  </div>
+
+  <footer>Agentic QA Workflow | QA Lead Build Challenge</footer>
+</main>
+
+<script>
+async function loadReport() {
+  try {
+    const response = await fetch('../reports/triage-report.json?t=' + Date.now());
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const report = await response.json();
+    render(report);
+  } catch (e) {
+    document.getElementById('runDate').textContent = 'Report loading failed';
+    document.getElementById('failureTable').innerHTML =
+      '<p>Could not load report. Start a local server from the project root.</p><pre>' +
+      e.message + '</pre>';
+  }
+}
+
+function render(report) {
+  const s = report.runSummary || {};
+  const total = s.total || 0;
+  const passed = s.passed || 0;
+  const failed = s.failed || 0;
+  const skipped = s.skipped || 0;
+  const passRate = total ? ((passed / total) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('total').textContent = total;
+  document.getElementById('passed').textContent = passed;
+  document.getElementById('failed').textContent = failed;
+  document.getElementById('skipped').textContent = skipped;
+  document.getElementById('passRate').textContent = passRate + '%';
+
+  document.getElementById('runDate').textContent =
+    report.generatedAt ? new Date(report.generatedAt).toLocaleString() : 'Unknown';
+
+  const cp = report.configuredProvider || {};
+  document.getElementById('provider').textContent = cp.provider || '--';
+  document.getElementById('model').textContent = cp.model || '--';
+  document.getElementById('actualSource').textContent =
+    report.results?.length ? report.results.map(r => r.analysisSource).join(', ') : cp.analysisSource || '--';
+  document.getElementById('failureCount').textContent =
+    report.totalFailuresAnalyzed ?? report.results?.length ?? 0;
+  document.getElementById('duration').textContent =
+    s.durationMs ? (s.durationMs / 1000).toFixed(2) + ' seconds' : '--';
+
+  const results = report.results || [];
+  if (!results.length) {
+    document.getElementById('failureTable').innerHTML = '<p>No failures recorded.</p>';
+    document.getElementById('evidence').innerHTML = '<p>No failure evidence.</p>';
+  } else {
+    document.getElementById('failureTable').innerHTML =
+      '<table><thead><tr><th>Test</th><th>Category</th><th>Severity</th><th>Confidence</th><th>Source</th></tr></thead><tbody>' +
+      results.map(r => `<tr>
+        <td>${escapeHtml(r.testName || '')}</td>
+        <td><span class="tag danger">${escapeHtml(r.failureCategory || '')}</span></td>
+        <td>${escapeHtml(r.severity || '')}</td>
+        <td>${escapeHtml(String(r.confidenceScore ?? '--'))}%</td>
+        <td><span class="tag warning">${escapeHtml(r.analysisSource || '')}</span></td>
+      </tr>`).join('') + '</tbody></table>';
+
+    document.getElementById('evidence').innerHTML = results.map(r =>
+      `<h3>${escapeHtml(r.testName || 'Failure')}</h3>
+      <p><strong>Hypothesis:</strong> ${escapeHtml(r.rootCauseHypothesis || 'N/A')}</p>
+      <p><strong>Recommended action:</strong> ${escapeHtml(r.recommendedNextAction || 'N/A')}</p>
+      <p><strong>Human review:</strong> ${r.humanReviewRequired ? 'Required' : 'Not flagged'}</p>
+      <ul>${(r.evidence || []).map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>`
+    ).join('');
+  }
+
+  const status = failed === 0 && skipped === 0 && total > 0
+    ? 'PASS — No failures recorded in this run. QA Lead approval still required.'
+    : failed > 0
+      ? 'NOT READY — Failures detected. Review and validate failures before release.'
+      : 'REVIEW REQUIRED — Run is incomplete or contains skipped tests.';
+
+  document.getElementById('releaseStatus').innerHTML =
+    `<span class="tag ${failed > 0 ? 'danger' : 'warning'}">${status}</span>`;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+loadReport();
+</script>
+<section id="run-comparison" style="margin-top:30px;">
+  <h2>Run History & Comparison</h2>
+  <div id="history-summary">Loading run history...</div>
+  <div id="comparison-content"></div>
+</section>
+
+<script>
+async function loadRunComparison() {
+  const summary = document.getElementById('history-summary');
+  const content = document.getElementById('comparison-content');
+
+  try {
+    const response = await fetch('../reports/history/index.json');
+    const history = await response.json();
+
+    if (!history || history.length < 2) {
+      summary.innerHTML = 'At least two archived runs are required for comparison.';
+      return;
+    }
+
+    const latest = history[0];
+    const previous = history[1];
+
+    summary.innerHTML = `
+      <p><strong>Latest run:</strong> ${latest.generatedAt}</p>
+      <p><strong>Previous run:</strong> ${previous.generatedAt}</p>
+    `;
+
+    const passRate = run =>
+      run.total ? ((run.passed / run.total) * 100).toFixed(1) : '0.0';
+
+    const delta = (current, old) => current - old;
+
+    content.innerHTML = `
+      <table style="width:100%;border-collapse:collapse;margin-top:15px;">
+        <thead>
+          <tr>
+            <th style="padding:10px;border-bottom:1px solid #ccc;text-align:left">Metric</th>
+            <th style="padding:10px;border-bottom:1px solid #ccc;text-align:left">Latest</th>
+            <th style="padding:10px;border-bottom:1px solid #ccc;text-align:left">Previous</th>
+            <th style="padding:10px;border-bottom:1px solid #ccc;text-align:left">Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px">Total Tests</td>
+            <td style="padding:10px">${latest.total}</td>
+            <td style="padding:10px">${previous.total}</td>
+            <td style="padding:10px">${delta(latest.total, previous.total)}</td>
+          </tr>
+          <tr>
+            <td style="padding:10px">Passed</td>
+            <td style="padding:10px">${latest.passed}</td>
+            <td style="padding:10px">${previous.passed}</td>
+            <td style="padding:10px">${delta(latest.passed, previous.passed)}</td>
+          </tr>
+          <tr>
+            <td style="padding:10px">Failed</td>
+            <td style="padding:10px">${latest.failed}</td>
+            <td style="padding:10px">${previous.failed}</td>
+            <td style="padding:10px">${delta(latest.failed, previous.failed)}</td>
+          </tr>
+          <tr>
+            <td style="padding:10px">Pass Rate</td>
+            <td style="padding:10px">${passRate(latest)}%</td>
+            <td style="padding:10px">${passRate(previous)}%</td>
+            <td style="padding:10px">${(passRate(latest) - passRate(previous)).toFixed(1)} percentage points</td>
+          </tr>
+          <tr>
+            <td style="padding:10px">Duration</td>
+            <td style="padding:10px">${(latest.durationMs / 1000).toFixed(2)} sec</td>
+            <td style="padding:10px">${(previous.durationMs / 1000).toFixed(2)} sec</td>
+            <td style="padding:10px">${((latest.durationMs - previous.durationMs) / 1000).toFixed(2)} sec</td>
+          </tr>
+        </tbody>
+      </table>
+    `;
+  } catch (error) {
+    summary.innerHTML = 'Unable to load run history.';
+    console.error('Run comparison error:', error);
+  }
+}
+
+loadRunComparison();
+</script>
+</body>
+</html>

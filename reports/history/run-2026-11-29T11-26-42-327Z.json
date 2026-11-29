@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-11-29T11:26:41.828Z",
+  "advisoryNotice": "Playwright assertions are the source of truth for test pass/fail outcomes. Triage classifications are advisory for QA Lead review.",
+  "sourceResultsFile": "test-results/playwright-results.json",
+  "configuredProvider": {
+    "analysisSource": "AI_PROVIDER",
+    "provider": "google-gemini",
+    "model": "gemini-3.8-flash"
+  },
+  "runSummary": {
+    "startTime": "2026-11-29T08:49:52.299Z",
+    "durationMs": 7213,
+    "passed": 0,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "totalFailuresAnalyzed": 1,
+  "results": [
+    {
+      "testName": "demo\\triage-demo.spec.ts > [DEMO] Isolated Triage Failure Demo > catalog displays promotional price 0.99 for Apple Juice (1000ml)",
+      "failureCategory": "TEST_ISSUE",
+      "severity": "Low",
+      "confidenceScore": 98,
+      "evidence": [
+        "Expected substring: \"0.99¤\"",
+        "Received string: \"Apple Juice (1000ml) 1.99¤ add_shopping_cart Add to Basket \"",
+        "Test source line 12-13 comment: \"// Deliberate demo assertion mismatch (live catalog renders 1.99¤) so Playwright produces genuine failure evidence, screenshot, and error context for Phase 4 triage.\"",
+        "Failure occurred at tests/demo/triage-demo.spec.ts:14:36 on 'expect(firstProductCard).toContainText(\"0.99¤\", { timeout: 3000 });'"
+      ],
+      "rootCauseHypothesis": "The test author intentionally introduced an assertion mismatch expecting '0.99¤' against the rendered price of '1.99¤' to generate demo failure triage evidence.",
+      "recommendedNextAction": "Update the assertion at tests/demo/triage-demo.spec.ts:14 to check for '1.99¤' if this test should pass in the regression suite, or retain it as an expected demo artifact.",
+      "humanReviewRequired": false,
+      "explanation": "The failure was explicitly engineered as a demo assertion mismatch according to the inline code comments. The product card renders '1.99¤', but the test assertively expects '0.99¤'.",
+      "testFile": "demo/triage-demo.spec.ts",
+      "testType": "UI",
+      "durationMs": 6537,
+      "analysisSource": "AI_PROVIDER",
+      "provider": "google-gemini",
+      "model": "gemini-3.8-flash"
+    }
+  ]
+}

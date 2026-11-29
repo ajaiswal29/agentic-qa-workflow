@@ -1,0 +1,24 @@
+{
+  "name": "agentic-qa-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 1-4 foundation and AI Failure Triage workflow using TypeScript and Playwright Test against OWASP Juice Shop.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "report": "playwright show-report",
+    "triage": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/triage/cli.ts && npm run archive:run",
+    "demo:failure": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/run-demo-triage.ts",
+    "archive:run": "node scripts/archive-run.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

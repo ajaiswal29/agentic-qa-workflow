@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-11-29T11:42:08.770Z",
+  "advisoryNotice": "Playwright assertions are the source of truth for test pass/fail outcomes. Triage classifications are advisory for QA Lead review.",
+  "sourceResultsFile": "test-results/playwright-results.json",
+  "configuredProvider": {
+    "analysisSource": "AI_PROVIDER",
+    "provider": "google-gemini",
+    "model": "gemini-3.8-flash"
+  },
+  "runSummary": {
+    "startTime": "2026-11-29T11:40:44.693Z",
+    "durationMs": 31681,
+    "passed": 32,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "total": 32
+  },
+  "totalFailuresAnalyzed": 0,
+  "results": []
+}

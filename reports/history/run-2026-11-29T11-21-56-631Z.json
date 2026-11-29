@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-11-29T11:20:46.658Z",
+  "advisoryNotice": "Playwright assertions are the source of truth for test pass/fail outcomes. Triage classifications are advisory for QA Lead review.",
+  "sourceResultsFile": "test-results/playwright-results.json",
+  "configuredProvider": {
+    "analysisSource": "AI_PROVIDER",
+    "provider": "google-gemini",
+    "model": "gemini-3.8-flash"
+  },
+  "runSummary": {
+    "startTime": "2026-11-29T08:49:52.299Z",
+    "durationMs": 7213,
+    "passed": 0,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "total": 1
+  },
+  "totalFailuresAnalyzed": 1,
+  "results": [
+    {
+      "testName": "demo\\triage-demo.spec.ts > [DEMO] Isolated Triage Failure Demo > catalog displays promotional price 0.99 for Apple Juice (1000ml)",
+      "failureCategory": "PRODUCT_BUG",
+      "severity": "Medium",
+      "confidenceScore": 60,
+      "evidence": [
+        "Test \"demo\\triage-demo.spec.ts > [DEMO] Isolated Triage Failure Demo > catalog displays promotional price 0.99 for Apple Juice (1000ml)\" (UI) failed in demo/triage-demo.spec.ts after 6537ms.",
+        "Observed error: Error: expect(locator).toContainText(expected) failed |  | Locator: locator('mat-card').first()",
+        "Expected output recorded: \"0.99¤\"",
+        "Actual output recorded: \"Apple Juice (1000ml) 1.99¤ add_shopping_cart Add to Basket \"",
+        "Attachments present on disk (not inspected by fallback): screenshot (test-results/demo-triage-demo--DEMO-Iso-2c4fd--99-for-Apple-Juice-1000ml--demo/test-failed-1.png), error-context (test-results/demo-triage-demo--DEMO-Iso-2c4fd--99-for-Apple-Juice-1000ml--demo/error-context.md)"
+      ],
+      "rootCauseHypothesis": "[RULE_BASED_FALLBACK] Assertion mismatch between expected value and actual application output (could be a product defect or outdated test expectation).",
+      "recommendedNextAction": "Compare expected vs received values against product requirements; confirm whether the test expectation or application behavior is wrong.",
+      "humanReviewRequired": true,
+      "explanation": "[RULE_BASED_FALLBACK - Not AI analysis] Classified via deterministic keyword matching as PRODUCT_BUG. Human review is required.",
+      "testFile": "demo/triage-demo.spec.ts",
+      "testType": "UI",
+      "durationMs": 6537,
+      "analysisSource": "RULE_BASED_FALLBACK",
+      "provider": "rule-based-fallback",
+      "model": "none",
+      "fallbackReason": "Gemini API request failed (503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    }
+  ]
+}
