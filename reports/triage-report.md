@@ -4,10 +4,10 @@
 
 ## Run Metadata
 
-- **Generated At:** 2026-11-29T11:42:08.770Z
+- **Generated At:** 2026-11-30T07:59:54.106Z
 - **Source Results File:** `test-results/playwright-results.json`
-- **Triage Mode:** `AI_PROVIDER` (google-gemini / `gemini-3.8-flash`)
-- **Execution Summary:** 32 passed, 0 failed, 0 flaky, 0 skipped (32 total, 31681ms)
+- **Triage Mode:** `AI_PROVIDER` (google-gemini / `gemini-3.5-flash-lite`)
+- **Execution Summary:** 32 passed, 0 failed, 0 flaky, 0 skipped (32 total, 21704ms)
 - **Failures Analyzed:** 0
 
 ## Result

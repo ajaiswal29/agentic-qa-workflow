@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { createUniqueEmail } from '../api/helpers/auth';
 import { createAndLoginViaUi, dismissOverlays } from './helpers/app';
 
-test.describe('Customer Authentication & Registration UI', () => {
+test.describe('Customer Authentication & Registration UI', () =>  {
   test('customer can register a new account via the registration form', async ({ page }) => {
     const email = createUniqueEmail('qa_ui_reg');
     const password = 'QaTestPassword123!';
@@ -14,8 +14,18 @@ test.describe('Customer Authentication & Registration UI', () => {
     await page.getByRole('textbox', { name: 'Field for the password' }).fill(password);
     await page.getByRole('textbox', { name: 'Field to confirm the password' }).fill(password);
 
-    await page.getByRole('combobox', { name: 'Selection list for the security question' }).click();
-    await page.getByRole('option').first().click();
+const securityQuestion = page.getByRole('combobox', {
+  name: 'Selection list for the security question',
+});
+
+await securityQuestion.click({ force: true });
+
+const option = page.getByRole('option').first();
+await expect(option).toBeVisible({ timeout: 10000 });
+await option.click();
+
+await expect(securityQuestion).not.toHaveAttribute('aria-invalid', 'true');
+
     await page
       .getByRole('textbox', { name: 'Field for the answer to the security question' })
       .fill('TestAnswer');

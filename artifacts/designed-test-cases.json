@@ -1,0 +1,211 @@
+[
+  {
+    "id": "TC-001",
+    "title": "Register a new customer account with valid credentials",
+    "type": "positive",
+    "priority": "high",
+    "steps": [
+      "Navigate to the OWASP Juice Shop home page",
+      "Click on the 'Account' menu in the top right",
+      "Click on the 'Login' option",
+      "Click on the 'Not yet a customer?' link",
+      "Enter a valid unique email address in the email field",
+      "Enter a valid password in the password field",
+      "Re-enter the password in the repeat password field",
+      "Select a security question from the dropdown",
+      "Enter an answer for the security question",
+      "Click the 'Register' button"
+    ],
+    "expectedResult": "Registration is successful, a confirmation message is displayed, and the user is redirected to the login page."
+  },
+  {
+    "id": "TC-002",
+    "title": "Attempt registration with an already existing email address",
+    "type": "negative",
+    "priority": "high",
+    "steps": [
+      "Navigate to the registration page",
+      "Enter an email address that is already registered in the system",
+      "Enter valid password and repeat password details",
+      "Select a security question and provide an answer",
+      "Click the 'Register' button"
+    ],
+    "expectedResult": "Registration fails with an error message indicating that the email address is already in use."
+  },
+  {
+    "id": "TC-003",
+    "title": "Attempt registration with mismatched passwords",
+    "type": "negative",
+    "priority": "medium",
+    "steps": [
+      "Navigate to the registration page",
+      "Enter a valid unique email address",
+      "Enter a valid password in the password field",
+      "Enter a different password in the repeat password field",
+      "Select a security question and answer",
+      "Verify the state of the 'Register' button"
+    ],
+    "expectedResult": "The 'Register' button remains disabled or an error message is displayed indicating that passwords do not match."
+  },
+  {
+    "id": "TC-004",
+    "title": "Attempt registration with empty required fields",
+    "type": "negative",
+    "priority": "medium",
+    "steps": [
+      "Navigate to the registration page",
+      "Leave all mandatory fields (email, password, repeat password, security question, answer) empty",
+      "Verify the state of the 'Register' button"
+    ],
+    "expectedResult": "Validation error messages are displayed for all empty mandatory fields and the 'Register' button is disabled."
+  },
+  {
+    "id": "TC-005",
+    "title": "Log in successfully with registered customer credentials",
+    "type": "positive",
+    "priority": "high",
+    "steps": [
+      "Navigate to the login page",
+      "Enter the registered customer email in the email field",
+      "Enter the correct password in the password field",
+      "Click the 'Log in' button"
+    ],
+    "expectedResult": "Login is successful, the user is redirected to the main product catalog page, and the user profile is visible in the navigation bar."
+  },
+  {
+    "id": "TC-006",
+    "title": "Attempt login with invalid password",
+    "type": "negative",
+    "priority": "high",
+    "steps": [
+      "Navigate to the login page",
+      "Enter a valid registered customer email",
+      "Enter an incorrect password",
+      "Click the 'Log in' button"
+    ],
+    "expectedResult": "Login fails with an invalid email or password error message, and the user remains on the login page."
+  },
+  {
+    "id": "TC-007",
+    "title": "Attempt login with unregistered email address",
+    "type": "negative",
+    "priority": "medium",
+    "steps": [
+      "Navigate to the login page",
+      "Enter an email address that does not exist in the system",
+      "Enter any password",
+      "Click the 'Log in' button"
+    ],
+    "expectedResult": "Login fails with an invalid email or password error message."
+  },
+  {
+    "id": "TC-008",
+    "title": "Attempt login with empty fields",
+    "type": "negative",
+    "priority": "low",
+    "steps": [
+      "Navigate to the login page",
+      "Leave email and password fields blank",
+      "Click the 'Log in' button"
+    ],
+    "expectedResult": "Validation errors are displayed for empty fields and login is prevented."
+  },
+  {
+    "id": "TC-009",
+    "title": "Browse product catalog and view product details",
+    "type": "positive",
+    "priority": "medium",
+    "steps": [
+      "Log in as a valid customer",
+      "View the main product catalog page",
+      "Observe the displayed product items, prices, and images",
+      "Click on a specific product to view its details"
+    ],
+    "expectedResult": "Products are displayed correctly with name, price, and image, and clicking a product opens its details view."
+  },
+  {
+    "id": "TC-010",
+    "title": "Browse products using search functionality",
+    "type": "positive",
+    "priority": "medium",
+    "steps": [
+      "Navigate to the product catalog",
+      "Click on the search icon in the navigation bar",
+      "Type a valid product keyword into the search bar and press Enter"
+    ],
+    "expectedResult": "The product catalog filters and displays only the products matching the search keyword."
+  },
+  {
+    "id": "TC-011",
+    "title": "Browse, select a product, and add it to the basket",
+    "type": "positive",
+    "priority": "high",
+    "steps": [
+      "Log in and navigate to the product catalog",
+      "Locate an active product item",
+      "Click the 'Add to Basket' button for that product",
+      "Observe the basket counter in the top navigation bar"
+    ],
+    "expectedResult": "A success notification appears, and the basket counter increments by 1."
+  },
+  {
+    "id": "TC-012",
+    "title": "Add maximum allowed quantity of a single product to the basket",
+    "type": "boundary",
+    "priority": "medium",
+    "steps": [
+      "Log in and navigate to the product catalog",
+      "Locate a product and repeatedly click 'Add to Basket' until the purchase limit is reached"
+    ],
+    "expectedResult": "The application prevents adding more than the maximum allowed quantity per order and displays an appropriate limitation message."
+  },
+  {
+    "id": "TC-013",
+    "title": "View and manage items in the shopping basket",
+    "type": "positive",
+    "priority": "high",
+    "steps": [
+      "Add at least one product to the basket",
+      "Click on the 'Your Basket' button in the top navigation bar",
+      "Review the items, quantities, and total price displayed"
+    ],
+    "expectedResult": "The basket page correctly displays the added products, correct quantities, and accurate total cost calculation."
+  },
+  {
+    "id": "TC-014",
+    "title": "Complete the checkout process successfully for items in the basket",
+    "type": "positive",
+    "priority": "high",
+    "steps": [
+      "Add a product to the basket and navigate to the basket page",
+      "Click the 'Checkout' button",
+      "Select or add a delivery address",
+      "Select a delivery speed option and click continue",
+      "Select a payment method and click continue",
+      "Review the order summary and click 'Place your order'"
+    ],
+    "expectedResult": "The order is successfully placed, an order confirmation screen is displayed, and the basket is cleared."
+  },
+  {
+    "id": "TC-015",
+    "title": "Attempt checkout with an empty shopping basket",
+    "type": "negative",
+    "priority": "low",
+    "steps": [
+      "Log in with a customer account having an empty basket",
+      "Attempt to navigate directly to the checkout URL or click checkout from an empty basket view"
+    ],
+    "expectedResult": "The checkout process is prevented, and the user is informed that the basket is empty."
+  },
+  {
+    "id": "TC-016",
+    "title": "Verify order confirmation details after successful purchase",
+    "type": "positive",
+    "priority": "medium",
+    "steps": [
+      "Complete a successful purchase journey up to the order confirmation page",
+      "Review the order confirmation details including order number, items purchased, and delivery address"
+    ],
+    "expectedResult": "All purchase details match the items selected during the checkout process and a valid order reference is provided."
+  }
+]

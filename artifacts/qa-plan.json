@@ -1,0 +1,36 @@
+{
+  "businessFlow": "OWASP Juice Shop customer purchase journey",
+  "objectives": [
+    "Verify end-to-end customer registration and login functionality",
+    "Ensure product browsing, selection, and basket management work correctly",
+    "Validate the checkout process and successful order completion verification"
+  ],
+  "scope": [
+    "Customer account registration and authentication",
+    "Product catalog browsing and selection",
+    "Shopping basket management (adding products)",
+    "Checkout process execution",
+    "Order confirmation and completion verification"
+  ],
+  "risks": [
+    "Authentication failures or session management vulnerabilities",
+    "Basket state inconsistency during high concurrency",
+    "Payment and checkout processing errors",
+    "Data validation failures on registration and input fields"
+  ],
+  "scenarios": [
+    "Positive: Register a new customer account with valid credentials",
+    "Negative: Attempt registration with an already existing email address",
+    "Positive: Log in successfully with registered customer credentials",
+    "Negative: Attempt login with invalid password",
+    "Positive: Browse, select a product, and add it to the basket",
+    "Positive: Complete the checkout process successfully for items in the basket",
+    "Boundary: Add maximum allowed quantity of a single product to the basket"
+  ],
+  "testData": [
+    "Valid unique customer email and password for registration",
+    "Existing customer credentials for login tests",
+    "Active product items available in the catalog",
+    "Valid checkout and payment details"
+  ]
+}

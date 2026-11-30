@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = process.env.BASE_URL || 'https://juice-shop.herokuapp.com/';
+const baseURL = process.env.BASE_URL || 'http://localhost:3000';
 
 const demoProjects =
   process.env.INCLUDE_DEMO_FAILURE === '1'
@@ -38,10 +38,11 @@ export default defineConfig({
       testMatch: '**/api/**/*.spec.ts',
     },
     {
-      name: 'ui',
-      testMatch: '**/ui/**/*.spec.ts',
-      use: { ...devices['Desktop Chrome'] },
-    },
+  name: 'ui',
+  testMatch: '**/ui/**/*.spec.ts',
+  workers: 1,
+  use: { ...devices['Desktop Chrome'] },
+},
     ...demoProjects,
   ],
 });

@@ -14,11 +14,13 @@
     "report": "playwright show-report",
     "triage": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/triage/cli.ts && npm run archive:run",
     "demo:failure": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/run-demo-triage.ts",
-    "archive:run": "node scripts/archive-run.js"
+    "archive:run": "node scripts/archive-run.js",
+    "agentic:workflow": "tsx src/orchestrator/workflow.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",
     "@types/node": "^22.10.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2"
   }
 }
