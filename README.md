@@ -2,7 +2,9 @@
 
 **AI-Assisted Test Execution, Failure Triage & QA Decision Support**
 
-A lightweight Agentic QA Workflow built using **Playwright, TypeScript and Google Gemini** to demonstrate how AI can assist QA engineers in analyzing automated test failures, reviewing evidence, generating actionable recommendations and tracking execution history.
+A lightweight **Agentic QA Workflow** built using **Playwright, TypeScript and Google Gemini**, demonstrating how AI agents can assist QA engineers across test planning, test case design, human review, automated test execution, failure triage and QA reporting.
+
+The workflow uses the **OWASP Juice Shop** application running locally and integrates AI-generated testing artifacts, human approval, existing automated API/UI tests, AI-assisted failure analysis and an interactive dashboard for execution insights and historical comparison.
 
 The project targets the hosted [OWASP Juice Shop](https://juice-shop.herokuapp.com/) application and combines automated API/UI testing, evidence collection, AI-assisted failure analysis, reporting and a dashboard.
 
@@ -10,72 +12,115 @@ The project targets the hosted [OWASP Juice Shop](https://juice-shop.herokuapp.c
 
 ## Overview
 
-Traditional automated testing reports whether a test passed or failed. Investigating failures, reviewing evidence, identifying potential causes and prioritizing investigation often require additional manual effort.
-
-This prototype extends the automated testing workflow by introducing AI-assisted failure triage.
+The workflow introduces AI agents into the QA lifecycle to support test planning, test design, review and execution analysis while retaining human oversight.
 
 The workflow:
 
-- Executes automated API and UI tests using Playwright.
-- Collects test execution results and failure evidence.
-- Analyzes failures using Google Gemini.
-- Provides failure classification, severity, confidence and investigation recommendations.
-- Supports a rule-based fallback when AI analysis is unavailable.
-- Generates JSON and Markdown triage reports.
-- Archives test runs for historical comparison.
-- Provides a dashboard for consolidated QA insights.
+- Uses an AI QA Planner Agent to generate a testing plan.
+- Uses an AI Test Designer Agent to generate positive, negative and boundary test scenarios.
+- Introduces a human approval gate before automated execution.
+- Executes the existing Playwright API and UI automation suites after approval.
+- Collects execution results and failure evidence.
+- Analyzes failures using Google Gemini with a rule-based fallback.
+- Generates failure classification, severity, confidence and recommendations.
+- Produces JSON and Markdown reports.
+- Archives test executions for historical comparison.
+- Provides a dashboard for consolidated QA insights and release-readiness advisory.
 
-> AI-generated triage is decision support, not a confirmed root-cause analysis or an automated release decision. QA review remains essential.
-
----
+> AI-generated plans, scenarios and triage findings are decision-support artifacts. Human review remains essential.
 
 ## Architecture
 
 ```text
                  ┌──────────────────────┐
-                 │   Playwright Tests   │
-                 │     API + UI         │
+                 │  QA Planner Agent    │
+                 └──────────┬───────────┘
+                            ▼
+                 ┌──────────────────────┐
+                 │   Test Designer Agent│
+                 └──────────┬───────────┘
+                            ▼
+                 ┌──────────────────────┐
+                 │  Human Approval Gate │
+                 └──────────┬───────────┘_________________
+                            ▼                             |
+                 ┌──────────────────────┐                 │
+                 │  Approved            │      ┌─────────────────────┐
+                 └──────────┬───────────┘      │       Rejected      │ 
+                            |                  └─────────────────────┘ 
+                 ┌──────────────────────┐                 |
+                 │   Playwright Tests   │                 |
+                 │     API + UI         │        ──────────────────────┐
+                 │                      │       │   Blocked            │
+                 |                      │       │______________________|     
                  └──────────┬───────────┘
                             │
                             ▼
                  ┌──────────────────────┐
-                 │ Execution Results &  │
-                 │ Failure Evidence     │
+                 │ AI Failure Triage    │
                  └──────────┬───────────┘
                             │
                             ▼
                  ┌──────────────────────┐
-                 │    AI Triage Engine  │
-                 │                      │
-                 │ Gemini / Rule-Based  │
-                 │ Fallback             │
+                 │   JSON and Markdown  |
+                 |      Reports         │
                  └──────────┬───────────┘
                             │
                             ▼
                  ┌──────────────────────┐
-                 │ JSON & Markdown      │
-                 │ Triage Reports       │
+                 │Run History           |
+                 |and Dashboard         │
                  └──────────┬───────────┘
-                            │
-                 ┌──────────┴──────────┐
-                 ▼                     ▼
-       ┌──────────────────┐   ┌──────────────────┐
-       │ Run History &    │   │ QA Dashboard     │
-       │ Comparison       │   │                  │
-       └──────────────────┘   └──────────────────┘
+       
 ```
 
 ---
 
 ## Key Features
 
-### 1. Automated API & UI Testing
+### 1. AI Agent-Based Test Planning
+
+The QA Planner Agent analyzes the application testing context and generates a structured QA plan.
+
+The Test Designer Agent generates structured test scenarios covering:
+
+- Positive scenarios
+- Negative scenarios
+- Boundary scenarios
+
+Generated artifacts are saved under the `artifacts/` directory for review.
+
+### 2. Human Approval Gate
+
+The workflow introduces a human approval checkpoint before test execution.
+
+The reviewer can inspect the generated QA plan and test scenarios. Execution is allowed only after explicit approval. The approval decision, reviewer and timestamp are recorded.
+
+### 3. Agentic Workflow Orchestration
+
+The workflow orchestrator coordinates the QA Planner Agent, Test Designer Agent, approval checkpoint, automated test execution and triage reporting.
+
+The workflow can be initiated using:
+
+```bash
+npm run agentic:workflow
+```
+
+The orchestrator executes the existing Playwright API and UI suites after approval.
+
+### 4. Automated API & UI Testing
 
 Playwright and TypeScript are used to validate application functionality through automated API and UI test suites.
 
-The current test suite contains **32 automated tests** across API and UI validations.
+The current automation suite contains:
 
-### 2. AI-Powered Failure Triage
+- **21 API tests**
+- **11 UI end-to-end tests**
+- **32 total automated tests**
+
+The full suite is executed by the workflow orchestrator after human approval.
+
+### 5. AI-Powered Failure Triage
 
 The triage engine analyzes test failure information and provides structured insights such as:
 
@@ -88,19 +133,19 @@ The triage engine analyzes test failure information and provides structured insi
 
 The AI analysis is intended to help QA engineers prioritize investigation and reduce the effort required to interpret test failures.
 
-### 3. Rule-Based Fallback
+### 6. Rule-Based Fallback
 
 The workflow supports a rule-based fallback mechanism when the configured AI provider is unavailable or cannot be used.
 
 The reports identify the analysis source, helping distinguish AI-generated analysis from fallback-based analysis.
 
-### 4. Evidence Collection
+### 7. Evidence Collection
 
 Test execution results and available failure evidence are used as context for triage.
 
 Evidence helps QA engineers review the failure independently instead of relying solely on AI-generated conclusions.
 
-### 5. JSON & Markdown Reporting
+### 8. JSON & Markdown Reporting
 
 The workflow generates machine-readable and human-readable reports:
 
@@ -109,7 +154,7 @@ The workflow generates machine-readable and human-readable reports:
 
 These reports contain execution information and triage findings for review.
 
-### 6. Run History & Comparison
+### 9. Run History & Comparison
 
 Test runs are archived to maintain execution history.
 
@@ -124,7 +169,7 @@ The dashboard compares the latest archived run with a previous run using metrics
 
 This provides a basic view of changes in test execution health over time.
 
-### 7. QA Dashboard
+### 10. QA Dashboard
 
 A lightweight dashboard provides a consolidated view of:
 
@@ -140,6 +185,21 @@ A lightweight dashboard provides a consolidated view of:
 The dashboard is designed to support QA review and decision-making.
 
 ---
+
+## Workflow Artifacts
+
+The workflow generates structured artifacts at different stages:
+
+| Artifact | Description |
+|---|---|
+| `artifacts/qa-plan.json` | AI-generated QA testing plan |
+| `artifacts/designed-test-cases.json` | AI-generated structured test scenarios |
+| `artifacts/human-review.json` | Approval decision and review metadata |
+| `reports/triage-report.json` | Machine-readable execution and triage report |
+| `reports/triage-report.md` | Human-readable triage report |
+| `reports/history/` | Archived test execution history |
+
+These artifacts provide visibility into the workflow and support QA review.
 
 ## Tech Stack
 
@@ -239,19 +299,28 @@ npm run typecheck
 ### Run the complete test suite
 
 ```bash
-npx playwright test
+npm run test
 ```
 
 ### Run API tests
 
 ```bash
-npx playwright test tests/api
+npm run test:api
 ```
 
 ### Run UI tests
 
 ```bash
-npx playwright test tests/ui
+npm run test:ui
+```
+
+### Run the Agentic QA Workflow
+
+```bash
+npm run agentic:workflow
+```
+
+The agentic workflow generates a QA plan and test scenarios, pauses for human approval and executes the complete API and UI test suite after approval. It then generates triage and reporting artifacts.
 ```
 
 ---
@@ -356,6 +425,7 @@ The current prototype has not been evaluated against a sufficiently large, label
 - No formal precision, recall or F1 benchmark has been established.
 - Release-readiness indicators are advisory only.
 - AI triage does not replace manual investigation or QA approval.
+
 
 ---
 
